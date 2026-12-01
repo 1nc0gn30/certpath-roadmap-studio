@@ -13,6 +13,39 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple, Union
 from .catalog import Certification, CertificationCatalog
 
 
+def shared_prerequisites(chain_a: Any, chain_b: Any) -> Dict[str, Any]:
+    """Intersect two prerequisite chains, preserving first-seen order.
+
+    Accepts sequences of cert-id strings (or dicts with an ``id`` key).
+    Returns shared ids in ``chain_a`` order, the exclusive tails, and the
+    Jaccard overlap of the union. Malformed input degrades to empties.
+    """
+    def _ids(chain: Any) -> List[str]:
+        out: List[str] = []
+        if not isinstance(chain, (list, tuple)):
+            return out
+        for c in chain:
+            if isinstance(c, dict):
+                c = c.get("id")
+            if isinstance(c, str) and c and c not in out:
+                out.append(c)
+        return out
+
+    a, b = _ids(chain_a), _ids(chain_b)
+    set_b = set(b)
+    shared = [c for c in a if c in set_b]
+    only_a = [c for c in a if c not in set_b]
+    only_b = [c for c in b if c not in set(a)]
+    union = len(set(a) | set_b)
+    return {
+        "shared": shared,
+        "only_a": only_a,
+        "only_b": only_b,
+        "shared_count": len(shared),
+        "overlap_ratio": round(len(shared) / union, 3) if union else 0.0,
+    }
+
+
 class DAGEngine:
     """Graph engine for analyzing certification prerequisites, progressions, and learning paths."""
 

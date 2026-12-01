@@ -2,7 +2,7 @@
   <img src="assets/hero-banner.svg" alt="CertPath Roadmap Studio — Certification Prerequisite DAG Solver, Velocity Simulator & ROI Calculator" width="100%" />
 </p>
 
-# CertPath Roadmap Studio (`v2.6.0`)
+# CertPath Roadmap Studio (`v2.7.0`)
 
 **Zero-dependency Python 3.9+ IT, cloud, AI, and cybersecurity certification prerequisite DAG solver, career roadmap planner, Monte Carlo study-velocity simulator (`P50/P80/P95`), financial ROI & skill-overlap calculator, and JSON-RPC 2.0 MCP server.**
 
@@ -63,7 +63,7 @@ PYTHONPATH=src python3 -m certpath_roadmap_studio.cli serve --host 127.0.0.1 --p
 Installed entrypoints: `certpath`, `certpath-roadmap-studio`, and `certpath-roadmap-studio-tui`.
 
 ```bash
-# View CLI help & version (v2.6.0)
+# View CLI help & version (v2.7.0)
 certpath --help
 certpath --version
 
@@ -149,7 +149,7 @@ Hardened loopback server enforcing strict `Host` & `Origin` allowlists (DNS rebi
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` / `HEAD` | `/health`, `/api/health`, `/api/diagnostics` | Service health status (`v2.6.0`), catalog size (`137`), and DAG cycle check |
+| `GET` / `HEAD` | `/health`, `/api/health`, `/api/diagnostics` | Service health status (`v2.7.0`), catalog size (`137`), and DAG cycle check |
 | `GET` | `/api/catalog` | Query and filter certifications (`q`, `provider`, `level`, `category`, `skill`, `limit`) |
 | `GET` | `/api/cert/<id>`, `/api/prereqs/<id>`, `/api/unlocked/<id>` | Enriched credential details, topological prerequisites, and unlocked certs |
 | `GET` | `/api/stats`, `/api/roles`, `/api/mermaid` | Catalog statistics, 8 career role archetypes, and Mermaid DAG export |

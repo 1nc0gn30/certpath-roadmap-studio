@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CertPath Roadmap Studio v2.6.0 — Live Telemetry & DAG Benchmark TUI.
+"""CertPath Roadmap Studio v2.7.0 — Live Telemetry & DAG Benchmark TUI.
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
 Zero third-party dependencies (100% Python Standard Library).
 """
@@ -16,7 +16,7 @@ from typing import Any, Dict
 
 TOOL_ID = "certpath-roadmap-studio"
 TOOL_NAME = "CertPath Roadmap Studio"
-TOOL_VERSION = "2.6.0"
+TOOL_VERSION = "2.7.0"
 LOCAL_URL = "http://127.0.0.1:8093"
 ATTRIBUTION = "Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform"
 

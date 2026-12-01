@@ -1,4 +1,4 @@
-"""Comprehensive security hardening and regression test suite for v2.6.0.
+"""Comprehensive security hardening and regression test suite for v2.8.0.
 
 Covers:
 - Strict loopback Host header allowlist (DNS rebinding guard)
@@ -315,4 +315,4 @@ def test_mcp_stdio_fuzz_and_zero_runtime_warning():
     assert out_lines[7]["error"]["code"] == -32602  # arguments: "str"
     assert out_lines[8]["error"]["code"] == -32602  # cert_id: 123
     assert out_lines[9]["error"]["code"] == -32602  # weekly_hours: "bad"
-    assert out_lines[10]["result"]["serverInfo"]["version"] == "2.6.0"
+    assert out_lines[10]["result"]["serverInfo"]["version"] == "2.8.0"

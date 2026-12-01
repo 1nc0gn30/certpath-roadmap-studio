@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CertPath Roadmap Studio v2.7.0 | Interactive Certification DAG, ROI &amp; Velocity Studio</title>
+  <title>CertPath Roadmap Studio v2.8.0 | Interactive Certification DAG, ROI &amp; Velocity Studio</title>
   <meta name="description" content="Interactive 137-credential certification DAG solver, 8-role career roadmap planner, Monte Carlo P50/P80/P95 velocity simulator, and financial ROI &amp; skill overlap calculator.">
   <link rel="canonical" href="https://certpath-roadmap-studio.netlify.app/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon.png">
   <link rel="apple-touch-icon" href="/assets/icon.png">
 
-  <meta property="og:title" content="CertPath Roadmap Studio v2.7.0 — Interactive Certification DAG &amp; ROI Studio">
+  <meta property="og:title" content="CertPath Roadmap Studio v2.8.0 — Interactive Certification DAG &amp; ROI Studio">
   <meta property="og:description" content="Explore 137 credentials, prerequisite DAG chains, Monte Carlo P50/P80/P95 velocity simulations, and financial ROI across AWS, Azure, GCP, CompTIA, Cisco, and OffSec.">
   <meta property="og:url" content="https://certpath-roadmap-studio.netlify.app/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://certpath-roadmap-studio.netlify.app/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CertPath Roadmap Studio v2.7.0 Certification DAG, ROI and Velocity Engine">
+  <meta property="og:image:alt" content="CertPath Roadmap Studio v2.8.0 Certification DAG, ROI and Velocity Engine">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="CertPath Roadmap Studio v2.7.0 — Certification DAG &amp; ROI Studio">
+  <meta name="twitter:title" content="CertPath Roadmap Studio v2.8.0 — Certification DAG &amp; ROI Studio">
   <meta name="twitter:description" content="137 credentials, 8 career roles, Monte Carlo P50/P80/P95 study timelines, ROI &amp; skill overlap calculator. 100% free and open-access.">
   <meta name="twitter:image" content="https://certpath-roadmap-studio.netlify.app/og-banner.jpg">
-  <meta name="twitter:image:alt" content="CertPath Roadmap Studio v2.7.0 Certification DAG, ROI and Velocity Engine">
+  <meta name="twitter:image:alt" content="CertPath Roadmap Studio v2.8.0 Certification DAG, ROI and Velocity Engine">
 
   <script type="application/ld+json">
   {
@@ -34,7 +34,7 @@
         "@type": ["WebApplication", "SoftwareApplication"],
         "@id": "https://certpath-roadmap-studio.netlify.app/#app",
         "name": "CertPath Roadmap Studio",
-        "softwareVersion": "2.7.0",
+        "softwareVersion": "2.8.0",
         "url": "https://certpath-roadmap-studio.netlify.app/",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web, Linux, macOS, Windows, ZothOS",
@@ -924,7 +924,7 @@
         <img src="/assets/icon.png" alt="CertPath Roadmap Studio hexagonal DAG emblem" class="brand-icon">
         <h1 class="brand-title">
           <span>CertPath Roadmap Studio</span>
-          <span class="badge-pill badge-gold">v2.7.0</span>
+          <span class="badge-pill badge-gold">v2.8.0</span>
           <span class="badge-pill badge-emerald brand-badge-open" id="api-status-badge">100% OPEN ACCESS</span>
         </h1>
       </button>
@@ -944,6 +944,9 @@
       </button>
       <button type="button" class="btn-icon" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Light or Dark color theme" title="Toggle Theme">
         <span id="theme-toggle-label">Light</span>
+      </button>
+      <button type="button" class="btn-icon" id="copy-view-link-btn" onclick="copyViewLink(this)" aria-label="Copy shareable link to this view" title="Copy shareable view link">
+        ⧉ Link
       </button>
     </div>
   </header>
@@ -1243,7 +1246,7 @@
   </div>
 
   <footer class="app-footer">
-    <div>Engineered by <strong>Neal Frazier Tech</strong> (<a href="https://github.com/1nc0gn30" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">@1nc0gn30</a>) • <strong>NullAI Platform</strong> · v2.7.0</div>
+    <div>Engineered by <strong>Neal Frazier Tech</strong> (<a href="https://github.com/1nc0gn30" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">@1nc0gn30</a>) • <strong>NullAI Platform</strong> · v2.8.0</div>
     <div class="footer-links">
       <a href="https://github.com/1nc0gn30/certpath-roadmap-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a>
@@ -1457,7 +1460,43 @@
         const initialId = certMap.has('cyber-oscp') ? 'cyber-oscp' : allCerts[0].id;
         await selectCert(initialId);
       }
+      applyViewFromURL();
     });
+
+    // --- Shareable Studio View Links (?view=) — one-shot, allowlist-validated ---
+    const CERT_VIEWS = ['dag', 'planner', 'roi', 'velocity', 'compare'];
+    let __viewLinkConsumed = false;
+
+    function applyViewFromURL() {
+      if (__viewLinkConsumed) return;
+      __viewLinkConsumed = true;
+      try {
+        const m = new URLSearchParams(window.location.search).get('view');
+        if (m && CERT_VIEWS.includes(m)) switchView(m);
+      } catch (e) { /* ignore malformed query strings */ }
+    }
+
+    function copyViewLink(btn) {
+      const q = new URLSearchParams();
+      q.set('view', CERT_VIEWS.includes(currentView) ? currentView : 'dag');
+      const url = window.location.origin + window.location.pathname + '?' + q.toString();
+      const done = () => { if (btn) { btn.dataset.orig = btn.dataset.orig || btn.textContent; btn.textContent = '✓ Copied'; setTimeout(() => { btn.textContent = btn.dataset.orig; }, 2000); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => showToast('Copy failed — clipboard permission denied.'));
+      } else {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done();
+        } catch (e) {
+          showToast('Copy failed — clipboard unavailable.');
+        }
+      }
+    }
 
     async function loadCatalogAndApi() {
       const runtimeEl = document.getElementById('stat-runtime');
@@ -1468,7 +1507,7 @@
           const health = await healthResp.json();
           if (health && health.status === 'healthy') {
             apiAvailable = true;
-            if (runtimeEl) runtimeEl.textContent = 'LIVE :8093 REST API (v' + (health.version || '2.7.0') + ')';
+            if (runtimeEl) runtimeEl.textContent = 'LIVE :8093 REST API (v' + (health.version || '2.8.0') + ')';
             if (badgeEl) badgeEl.textContent = 'LIVE :8093 API';
           }
         }
@@ -2397,7 +2436,7 @@
     }
 
     function downloadMarkdownGuide() {
-      let md = '# CertPath Roadmap Studio v2.7.0 — Certification Study Guide\n\n';
+      let md = '# CertPath Roadmap Studio v2.8.0 — Certification Study Guide\n\n';
       allCerts.forEach(c => {
         md += '## ' + c.title + ' (' + c.provider + ')\n';
         md += '- **Level**: ' + c.level + ' | **Domain**: ' + c.category + ' | **Effort**: ' + c.estimatedHours + 'h | **Fee**: ' + fmtUsd(c.costUsd) + '\n';

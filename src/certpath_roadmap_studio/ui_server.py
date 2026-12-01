@@ -38,7 +38,7 @@ except ImportError:
     export_ascii_tree = None  # type: ignore
     export_json_ld = None  # type: ignore
 
-SERVER_VERSION = "2.7.0"
+SERVER_VERSION = "2.8.0"
 MAX_BODY_BYTES = 1_048_576  # 1 MiB strict request body cap
 
 CSP_HEADER_VALUE = (
@@ -72,7 +72,7 @@ EMBEDDED_STUDIO_HTML = """<!DOCTYPE html>
 </head>
 <body>
   <div class="card">
-    <h1>CertPath Roadmap Studio v2.7.0</h1>
+    <h1>CertPath Roadmap Studio v2.8.0</h1>
     <p>Loopback REST API server is active on 127.0.0.1:8093.</p>
     <div class="api-list">
       Available REST Endpoints:<br>

@@ -34,7 +34,7 @@ from .matrix_exporter import (
 from .mcp_server import MCPServer
 from .roadmap_planner import BUILTIN_ROLES, CareerRole, RoadmapPlan, RoadmapPlanner
 
-__version__ = "2.7.0"
+__version__ = "2.8.0"
 
 
 # -----------------------------------------------------------------------------

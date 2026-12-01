@@ -31,7 +31,7 @@ from .roadmap_planner import BUILTIN_ROLES, CareerRole, RoadmapPlan, RoadmapPlan
 
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "certpath-roadmap-studio"
-SERVER_VERSION = "2.7.0"
+SERVER_VERSION = "2.8.0"
 
 
 class InvalidParamsError(ValueError):

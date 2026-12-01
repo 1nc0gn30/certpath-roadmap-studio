@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CertPath Roadmap Studio v2.7.0 — Unified ZothOS CLI Wrapper.
+"""CertPath Roadmap Studio v2.8.0 — Unified ZothOS CLI Wrapper.
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
 Resolves /opt/certpath-roadmap-studio first (Live ISO / system install) with $HOME fallback.
 """
@@ -22,7 +22,7 @@ TOOL_DESC = (
     "Monte Carlo P50/P80/P95 velocity simulator, financial ROI & skill-overlap engine, "
     "and 12-tool stdlib MCP server. 100% free and open-access."
 )
-TOOL_VERSION = "2.7.0"
+TOOL_VERSION = "2.8.0"
 TOOL_CATEGORY = "Automation"
 TOOL_PORT = 8093
 STUDIO_URL = f"http://127.0.0.1:3000/tools/{TOOL_ID}"

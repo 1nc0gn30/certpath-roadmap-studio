@@ -1,6 +1,6 @@
 {
   "name": "certpath-roadmap-studio",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Interactive Cybersecurity Certification Roadmap Studio, Career Path DAG Solver & ROI Calculator — Desktop & Web Workstation",
   "main": "electron/main.cjs",
   "homepage": "https://certpath-roadmap-studio.netlify.app",

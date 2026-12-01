@@ -9,7 +9,7 @@ Zero third-party runtime dependencies (100% Python Standard Library).
 
 from __future__ import annotations
 
-__version__ = "2.7.0"
+__version__ = "2.8.0"
 __title__ = "certpath-roadmap-studio"
 __description__ = "Intelligent Certification DAG & Career Pathing System with MCP Server & CLI"
 __author__ = "Neal Frazier Tech (@1nc0gn30) • NullAI Platform"

@@ -12,7 +12,9 @@
 - **Runtime Dependencies**: Zero third-party Python runtime packages (`100% Python stdlib`)
 - **License**: MIT (`100% Free & Open-Access`, zero paywalls, zero external CDN egress)
 
----
+| Certifications | Skills indexed | Career roles | MCP tools |
+| ---: | ---: | ---: | ---: |
+| 137 | 414 | 8 | 12 |
 
 ## What It Does
 
@@ -50,15 +52,15 @@ python3 -m pip install -e ".[dev]"
 certpath serve --host 127.0.0.1 --port 8093 --no-browser
 ```
 
-Run directly from a source checkout without installing:
+No install? Run from a source checkout:
 
 ```bash
 PYTHONPATH=src python3 -m certpath_roadmap_studio.cli serve --host 127.0.0.1 --port 8093 --no-browser
 ```
 
----
+Then open `http://127.0.0.1:8093` in a browser. The UI is a Google Material 3 workstation served from `public/`.
 
-## CLI & MCP Usage
+## What It Does
 
 ### Verified CLI Subcommands
 
@@ -128,7 +130,7 @@ certpath serve --host 127.0.0.1 --port 8093 --no-browser
 }
 ```
 
-| MCP Tool | Description |
+| MCP Tool | Purpose |
 | :--- | :--- |
 | `certpath_search` | Filter certifications by query, provider, difficulty tier, category, or skill |
 | `certpath_resolve_prereqs` | Compute ordered prerequisite chains and unlocked downstream credentials |
@@ -143,7 +145,8 @@ certpath serve --host 127.0.0.1 --port 8093 --no-browser
 | `certpath_portfolio_valuation` | Evaluate combined market value, HHI vendor diversity, and salary range |
 | `certpath_diagnostics` | Return host runtime health, version, and DAG acyclicity status |
 
----
+<details>
+<summary>Repository layout</summary>
 
 ## HTTP API Reference (`127.0.0.1:8093`)
 
@@ -178,8 +181,6 @@ certpath test
 # Scan repository for secrets
 gitleaks detect --source . --no-banner --redact
 ```
-
----
 
 ## Support
 
